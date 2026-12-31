@@ -1,0 +1,81 @@
+:root {
+  /* Strictly anchored to user palette: BORDO #6C151E, GREEN #0F3D3A, CREAM #F5DABF */
+  --bordo: #6C151E;
+  --bordo-deep: #4A0D14;
+  --bordo-soft: #962934;
+
+  --green: #0F3D3A;
+  --green-deep: #092624;
+  --green-muted: #2B5955;
+
+  --cream: #F5DABF;
+  --cream-bright: #FBF1E6;
+  --cream-soft: #E8C7A6;
+  --cream-border: rgba(15, 61, 58, 0.24);
+  --cream-border-strong: #0F3D3A;
+
+  --on-dark-text: #F5DABF;
+  --on-dark-bright: #FBF1E6;
+  --on-dark-muted: rgba(245, 218, 191, 0.8);
+  --on-dark-border: rgba(245, 218, 191, 0.26);
+  --on-dark-border-strong: rgba(245, 218, 191, 0.56);
+
+  /* Mixed Cursive + Solid + Pixel Typography */
+  --font-cursive: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-solid: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-pixel: 'Silkscreen', 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+  color: var(--green);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--green);
+  line-height: 1.58;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@media (pointer: fine) {
+  body, a, button {
+    cursor: none;
+  }
+}
+
+/* Cursive Italic Accent paired optically with Solid Grotesk */
+.t-cursive {
+  font-family: var(--font-cursive);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.18em;
+  letter-spacing: -0.012em;
+  line-height: 0.94;
+  color: var(--bordo);
+  padding-right: 0.04em;
+}
+
+.section-bordo .t-cursive,
+.section-green .t-cursive,
+.ft .t-cursive,
+.gnb-drawer .t-cursive,
+.modal-panel .t-cursive,
+.work-media-overlay .t-cursive {
+  color: var(--cream-bright);
+}

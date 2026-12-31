@@ -1,0 +1,205 @@
+/* Common Typography & Layout */
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, calc(100% - 56px));
+  margin: 0 auto;
+}
+
+.section {
+  position: relative;
+  padding: 104px 0 128px;
+  scroll-margin-top: 84px;
+}
+
+.section-cream {
+  background: var(--cream);
+  color: var(--green);
+}
+
+.section-bordered {
+  border-top: 2px dashed rgba(15, 61, 58, 0.2);
+}
+
+.section-bordo {
+  background: var(--bordo);
+  color: var(--cream);
+}
+
+.section-green {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.micro-label {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bordo);
+}
+
+.micro-label-on-dark {
+  color: var(--cream);
+  opacity: 0.88;
+}
+
+.mono {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mono-cream {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-muted);
+}
+
+.mono-on-dark {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.section-heading {
+  font-family: var(--font-solid);
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 14px 0 0;
+  max-width: 780px;
+  color: var(--green);
+}
+
+.section-heading-on-dark {
+  color: var(--cream);
+}
+
+/* Pixel-Framed Buttons */
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-family: var(--font-solid);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 2px solid var(--green);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.btn-pixel-green {
+  background: var(--green);
+  color: var(--cream);
+  box-shadow: 4px 4px 0 var(--bordo);
+}
+
+.btn-pixel-green:hover {
+  background: var(--bordo);
+  border-color: var(--bordo);
+  box-shadow: 5px 5px 0 var(--green);
+}
+
+.btn-pixel-bordo {
+  background: var(--cream-bright);
+  color: var(--bordo);
+  border-color: var(--bordo);
+  box-shadow: 4px 4px 0 var(--green);
+}
+
+.btn-pixel-bordo:hover {
+  background: var(--bordo);
+  color: var(--cream);
+  box-shadow: 5px 5px 0 var(--green);
+}
+
+.btn-pixel-cream {
+  background: var(--cream);
+  color: var(--bordo);
+  border-color: var(--cream-bright);
+  box-shadow: 4px 4px 0 var(--green);
+}
+
+.btn-pixel-cream:hover {
+  background: var(--green);
+  color: var(--cream);
+  border-color: var(--cream);
+  box-shadow: 5px 5px 0 var(--bordo-deep);
+}
+
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 9px 15px;
+  border: 2px solid var(--green);
+  background: var(--cream-bright);
+  color: var(--green);
+  box-shadow: 3px 3px 0 var(--green);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.16s ease;
+}
+
+.filter-btn.is-active,
+.filter-btn:hover {
+  background: var(--bordo);
+  color: var(--cream);
+  border-color: var(--bordo);
+  box-shadow: 3px 3px 0 var(--green);
+}
+
+.section-green .filter-btn {
+  background: var(--green-deep);
+  color: var(--cream);
+  border-color: var(--cream);
+  box-shadow: 3px 3px 0 var(--bordo);
+}
+
+.section-green .filter-btn.is-active,
+.section-green .filter-btn:hover {
+  background: var(--cream);
+  color: var(--green);
+  border-color: var(--cream);
+  box-shadow: 3px 3px 0 var(--bordo);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border: 1.5px solid var(--green);
+  background: var(--cream);
+  color: var(--green);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

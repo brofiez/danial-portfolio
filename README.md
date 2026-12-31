@@ -6,10 +6,14 @@ Interactive personal portfolio featuring mixed cursive (`Cormorant Garamond`) an
 
 ## Structure
 
-- `public/data.js` — profile details, stats, side projects, experience timeline, and notes
-- `public/styles.css` — palette tokens (`--cream`, `--green`, `--bordo`), mixed typography, and responsive layouts
-- `public/index.html` — page markup and Google Fonts
-- `public/app.js` — Bayer-dithered pixel cloud engine, pixelated 3D prism, project canvases, and Interactive Pixel Lab
+- `public/index.html` — page markup, Google Fonts, modular CSS links, and ES module entry point
+- `public/data/` — editable content modules (`profile.js`, `projects.js`, `lab.js`, `experience.js`, `notes.js`, barrel `index.js`)
+- `public/js/main.js` — entry point that wires modules together and runs the animation loop
+- `public/js/core/` — shared utilities (`palette.js`, `math.js`, `dom.js`, `audio.js`, `observer.js`)
+- `public/js/graphics/` — reusable canvas engines (`pixel-primitives.js`, `pixel-cloud.js`, `pixel-dividers.js`, `poly-3d.js`, `project-visuals.js`, `ambient-dust.js`)
+- `public/js/components/` — reusable UI widgets (`preloader.js`, `navigation.js`, `cursor.js`, `modal.js`, `toast.js`, `filter-bar.js`)
+- `public/js/sections/` — page section controllers (`profile-content.js`, `works.js`, `lab.js`, `experience.js`, `notes.js`, `scroll-hud.js`)
+- `public/css/` — modular stylesheets loaded in cascade order (`tokens.css`, `chrome.css`, `ui.css`, `sections/`, `overlays.css`, `responsive.css`)
 - `server.js` — zero-dependency Node.js static file server
 
 ## Run Locally
