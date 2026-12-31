@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Danial Hafiez — Creative Engineer & Indie Builder crafting tactile web applications, developer tools, and kinetic pixelated interfaces."
+    />
+    <meta name="theme-color" content="#F5DABF" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230F3D3A'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%23F5DABF'/%3E%3Crect x='4' y='4' width='4' height='8' fill='%236C151E'/%3E%3Crect x='8' y='4' width='3' height='2' fill='%236C151E'/%3E%3Crect x='10' y='6' width='2' height='4' fill='%236C151E'/%3E%3Crect x='8' y='10' width='3' height='2' fill='%236C151E'/%3E%3C/svg%3E"
+    />
+    <title>Danial Hafiez — Creative Engineer &amp; Side Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=4" />
+  </head>
+  <body data-hud-tone="cream">
+    <!-- Preloader Curtain -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <span class="preloader-mark" id="preloader-mark">DANIAL®</span>
+        <div class="preloader-bar"><span id="preloader-fill"></span></div>
+      </div>
+    </div>
+
+    <!-- Global Ambient Cursor-Reactive Pixel Field -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Custom Kinetic Pixel Cursor -->
+    <div class="cur-dot" id="cur-dot" aria-hidden="true"></div>
+    <div class="cur-ring" id="cur-ring" aria-hidden="true">
+      <span class="cur-label" id="cur-label"></span>
+    </div>
+
+    <!-- Persistent Top-Center Floating Pill Navigation -->
+    <header class="gnb" id="gnb">
+      <div class="gnb-bar">
+        <div class="gnb-pill">
+          <a href="#hero" class="gnb-brand magnetic" data-cursor="HOME" data-tick>
+            <span class="gnb-monogram" id="gnb-monogram">D</span>
+            <span class="gnb-wordmark" id="gnb-wordmark">DANIAL®</span>
+          </a>
+
+          <nav class="gnb-links" aria-label="Primary sections">
+            <a href="#about" class="gnb-link" data-cursor="ABOUT" data-tick>About</a>
+            <a href="#works" class="gnb-link" data-cursor="WORKS" data-tick>Works</a>
+            <a href="#lab" class="gnb-link" data-cursor="LAB" data-tick>Play</a>
+            <a href="#notes" class="gnb-link" data-cursor="NOTES" data-tick>Writing</a>
+          </nav>
+
+          <button
+            type="button"
+            class="gnb-menu-btn magnetic"
+            id="menu-toggle"
+            aria-expanded="false"
+            data-cursor="MENU"
+            data-tick
+          >
+            <span class="gnb-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="menu-toggle-text">MENU</span>
+          </button>
+        </div>
+
+        <div class="gnb-actions">
+          <a href="#contact" class="gnb-cta magnetic" data-cursor="TALK" data-tick>Let’s talk</a>
+          <button
+            type="button"
+            class="gnb-arrow-btn magnetic"
+            id="gnb-reel-btn"
+            title="Jump to Interactive Pixel Lab"
+            data-cursor="PLAY"
+            data-tick
+            aria-label="Jump to interactive lab"
+          >
+            <span>↗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Dropdown Drawer -->
+      <div class="gnb-drawer" id="gnb-drawer" aria-hidden="true">
+        <div class="gnb-drawer-grid">
+          <div class="gnb-col">
+            <span class="micro-label">NAVIGATION</span>
+            <a href="#about" class="drawer-link" data-close-menu data-tick><span>01</span> About <em class="t-cursive">&amp; Toolkit</em></a>
+            <a href="#works" class="drawer-link" data-close-menu data-tick><span>02</span> Side <em class="t-cursive">Projects</em></a>
+            <a href="#lab" class="drawer-link" data-close-menu data-tick><span>03</span> Pixel <em class="t-cursive">Lab</em></a>
+            <a href="#experience" class="drawer-link" data-close-menu data-tick><span>04</span> Experience <em class="t-cursive">Timeline</em></a>
+            <a href="#notes" class="drawer-link" data-close-menu data-tick><span>05</span> Notes <em class="t-cursive">&amp; Writing</em></a>
+            <a href="#contact" class="drawer-link" data-close-menu data-tick><span>06</span> Contact</a>
+          </div>
+          <div class="gnb-col gnb-col-meta">
+            <span class="micro-label">CURRENT STATUS</span>
+            <p class="drawer-status"><span class="live-dot"></span><span id="drawer-status-text">Available for select projects</span></p>
+            <span class="micro-label" style="margin-top:18px;">DIRECT</span>
+            <button type="button" class="drawer-email" id="drawer-copy-email" data-cursor="COPY" data-tick>hello@danial.dev</button>
+            <div class="drawer-socials" id="drawer-socials"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Persistent Bottom Floating HUD Chrome (Tone-adaptive cream/bordo/green) -->
+    <div class="hud-bottom" id="hud-bottom">
+      <div class="hud-left">
+        <button type="button" class="sound-toggle magnetic" id="sound-toggle" data-cursor="AUDIO" data-tick aria-pressed="false">
+          <span class="sound-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="sound-label">SOUND OFF</span>
+        </button>
+        <span class="hud-copy" id="hud-copy">© 2026 DANIAL</span>
+      </div>
+
+      <button type="button" class="hud-ring-btn magnetic" id="hud-ring-btn" title="Scroll progress / Back to top" data-cursor="TOP" data-tick aria-label="Scroll progress">
+        <svg class="ui-ring" viewBox="0 0 40 40" width="36" height="36">
+          <rect class="ui-ring-bg" x="4" y="4" width="32" height="32" />
+          <rect class="ui-ring-fg" id="scroll-ring-fg" x="4" y="4" width="32" height="32" />
+        </svg>
+        <span class="hud-pct" id="hud-pct">0%</span>
+      </button>
+
+      <div class="hud-right">
+        <a href="#contact" class="docked-emblem magnetic" id="docked-emblem" data-cursor="NOTE" data-tick title="Quick note — jump to contact">
+          <canvas id="mini-emblem-canvas" width="44" height="44"></canvas>
+          <span class="docked-tip">Quick note</span>
+        </a>
+        <div class="hud-section-wrap">
+          <span class="hud-section-label" id="hud-section-label">INTRO</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="smooth-content">
+      <!-- 00 / HERO SECTION (Cream center + Pixelated Bayer-Dithered Green & Bordo Borders) -->
+      <section id="hero" class="hero" data-tone="cream" data-hud-name="INTRO">
+        <canvas id="hero-pixel-canvas" class="pixel-bg-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-stage">
+          <!-- Interactive Pixel-Dithered 3D Sculpture Emblem -->
+          <div class="hero-centerpiece" id="hero-centerpiece" data-cursor="SPIN" title="Click to spin the pixel prism">
+            <svg class="hero-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <rect class="hero-ring-track" x="14" y="14" width="172" height="172" />
+              <rect class="hero-ring-dash" x="24" y="24" width="152" height="152" />
+              <circle class="hero-ring-arc" id="hero-ring-arc" cx="100" cy="100" r="72" />
+            </svg>
+            <canvas id="hero-3d-canvas" width="84" height="84"></canvas>
+            <div class="hero-coords mono" id="hero-coords">X 0.00 · Y 0.00</div>
+          </div>
+
+          <!-- Monumental Mixed Cursive + Solid Headline -->
+          <h1 class="hero-headline" id="hero-headline">
+            <span class="hero-line hero-split-left" id="hero-left">
+              <em class="t-cursive">Code</em> that <em class="t-cursive">moves</em> people
+            </span>
+            <span class="hero-line hero-split-right" id="hero-right">
+              the way <em class="t-cursive">design</em> does.
+            </span>
+          </h1>
+
+          <p class="hero-lead" id="hero-lead">
+            I’m Danial Hafiez, crafting precise, tactile interfaces and the tools to build them — from first pixel sketch to production.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#works" class="btn-pixel btn-pixel-green magnetic" data-cursor="WORKS" data-tick>Explore Works ↓</a>
+            <a href="#lab" class="btn-pixel btn-pixel-bordo magnetic" data-cursor="PLAY" data-tick>Pixel Physics Lab ↗</a>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Floating Interactive Pixel Lab PIP -->
+        <a href="#lab" class="hero-pip magnetic" id="hero-pip" data-cursor="PLAY" data-tick>
+          <canvas id="pip-canvas" width="110" height="62"></canvas>
+          <div class="hero-pip-bar">
+            <span class="live-dot"></span>
+            <span>PIXEL LAB REEL</span>
+            <span class="pip-arrow">↗</span>
+          </div>
+        </a>
+
+        <div class="hero-scroll-hint mono">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="scroll-line"></span>
+        </div>
+      </section>
+
+      <!-- 01 / ABOUT & STATS -->
+      <section id="about" class="section section-cream" data-tone="cream" data-hud-name="ABOUT">
+        <div class="container">
+          <div class="about-top reveal">
+            <span class="micro-label" id="about-label">01 / ABOUT DANIAL</span>
+            <h2 class="editorial-statement" id="about-statement"></h2>
+          </div>
+
+          <div class="kpi-strip" id="kpi-strip"></div>
+
+          <div class="toolkit-bar reveal">
+            <span class="micro-label">CORE STACK &amp; CRAFT</span>
+            <div class="toolkit-pills" id="toolkit-pills"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / SELECTED SIDE PROJECTS (Overview Matrix + Centered Editorial Stack) -->
+      <section id="works" class="section section-cream section-bordered" data-tone="cream" data-hud-name="WORKS">
+        <div class="container">
+          <div class="works-head reveal">
+            <div>
+              <span class="micro-label">02 / SELECTED WORKS</span>
+              <h2 class="section-heading">
+                Side projects &amp; <em class="t-cursive">digital products</em> crafted from <em class="t-cursive">scratch.</em>
+              </h2>
+            </div>
+            <div class="filter-pills" id="project-filters" role="tablist" aria-label="Project categories"></div>
+          </div>
+
+          <!-- Overview Thumbnail Strip -->
+          <div class="works-matrix reveal" id="works-matrix"></div>
+
+          <!-- Centered Editorial Case Study Stack -->
+          <div class="works-stack" id="works-stack"></div>
+        </div>
+      </section>
+
+      <!-- Pixel-Dithered Transition: Cream -> Bordo -->
+      <canvas class="pixel-divider" data-top="#F5DABF" data-bottom="#6C151E" data-accent="#0F3D3A" aria-hidden="true"></canvas>
+
+      <!-- 03 / BORDO CONTRAST INTERLUDE: SCROLL-SCRUBBED MANIFESTO -->
+      <section id="manifesto" class="section section-bordo manifesto-section" data-tone="bordo" data-hud-name="CRAFT">
+        <div class="container">
+          <div class="manifesto-head">
+            <span class="micro-label micro-label-on-dark" id="manifesto-label">03 / DESIGN &amp; MOTION PHILOSOPHY</span>
+            <div class="manifesto-badge" id="manifesto-badge" aria-hidden="true">
+              <span></span>
+            </div>
+          </div>
+          <p class="manifesto-words" id="manifesto-words"></p>
+          <div class="manifesto-foot">
+            <span class="mono-on-dark">CRAFTED IN KUALA LUMPUR</span>
+            <a href="#lab" class="btn-pixel btn-pixel-cream magnetic" data-cursor="PLAY" data-tick>Try Pixel Lab ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pixel-Dithered Transition: Bordo -> Green -->
+      <canvas class="pixel-divider" data-top="#6C151E" data-bottom="#0F3D3A" data-accent="#F5DABF" aria-hidden="true"></canvas>
+
+      <!-- 04 / INTERACTIVE PIXEL CURSOR LAB (Deep Green Band) -->
+      <section id="lab" class="section section-green lab-section" data-tone="green" data-hud-name="LAB">
+        <div class="container">
+          <div class="lab-head reveal">
+            <div>
+              <span class="micro-label micro-label-on-dark">04 / INTERACTIVE PIXEL LAB</span>
+              <h2 class="section-heading section-heading-on-dark">
+                Play with the <em class="t-cursive">pixel physics.</em>
+              </h2>
+            </div>
+            <div class="lab-tabs" id="lab-tabs" role="tablist"></div>
+          </div>
+
+          <div class="lab-stage reveal" id="lab-stage" data-cursor="INTERACT">
+            <canvas id="lab-canvas"></canvas>
+            <div class="lab-hud">
+              <div>
+                <span class="micro-label micro-label-on-dark" id="lab-active-tag">POINTER PHYSICS</span>
+                <h3 class="lab-title" id="lab-active-title">Vector Field</h3>
+                <p class="lab-desc" id="lab-active-desc"></p>
+              </div>
+              <div class="lab-counter mono" id="lab-counter">01 / 03</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pixel-Dithered Transition: Green -> Cream -->
+      <canvas class="pixel-divider" data-top="#0F3D3A" data-bottom="#F5DABF" data-accent="#6C151E" aria-hidden="true"></canvas>
+
+      <!-- 05 / EXPERIENCE NUMBERED ACCORDION -->
+      <section id="experience" class="section section-cream" data-tone="cream" data-hud-name="EXPERIENCE">
+        <div class="container">
+          <div class="exp-head reveal">
+            <span class="micro-label">05 / EXPERIENCE &amp; TIMELINE</span>
+            <h2 class="section-heading">
+              Teams &amp; <em class="t-cursive">systems</em> I’ve helped <em class="t-cursive">build.</em>
+            </h2>
+          </div>
+
+          <div class="accordion-list" id="experience-accordion"></div>
+        </div>
+      </section>
+
+      <!-- 06 / NOTES & WRITING (Asymmetric 3-column layout) -->
+      <section id="notes" class="section section-cream section-bordered notes-section" data-tone="cream" data-hud-name="NOTES">
+        <div class="container">
+          <div class="release-layout">
+            <div class="release-col release-col-left" id="notes-col-left"></div>
+
+            <div class="release-center">
+              <div class="release-sticky">
+                <span class="micro-label">06 / RELEASE &amp; NOTES</span>
+                <h2 class="release-title">Made, <em class="t-cursive">written,</em><br /><em class="t-cursive">shared.</em></h2>
+                <p class="release-sub">
+                  Short field notes on pixel interaction physics, frontend architecture, and shipping independent tools.
+                </p>
+                <div class="release-tags" id="notes-filter-tags"></div>
+              </div>
+            </div>
+
+            <div class="release-col release-col-right" id="notes-col-right"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 / CREAM CONTACT SECTION WITH PIXELATED FRAME & DUAL-FRAME CTA -->
+      <section id="contact" class="section section-cream contact-section" data-tone="cream" data-hud-name="CONTACT">
+        <canvas id="contact-pixel-canvas" class="pixel-bg-canvas" aria-hidden="true"></canvas>
+
+        <div class="container">
+          <div class="contact-orb-wrap">
+            <button type="button" class="talk-orb magnetic-strong" id="talk-orb" data-cursor="COPY" data-tick>
+              <span class="talk-orb-outer" aria-hidden="true"></span>
+              <span class="talk-orb-inner">
+                <span class="talk-orb-kicker mono-cream">START A CONVERSATION</span>
+                <span class="talk-orb-label"><em class="t-cursive">Let’s</em> talk</span>
+                <span class="talk-orb-email" id="contact-orb-email">hello@danial.dev</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="contact-strip">
+            <div class="contact-cell">
+              <span class="micro-label">EMAIL</span>
+              <button type="button" class="contact-link-btn" id="contact-copy-link" data-cursor="COPY" data-tick>hello@danial.dev</button>
+            </div>
+            <div class="contact-cell">
+              <span class="micro-label">LOCATION</span>
+              <span class="contact-val" id="contact-location">Kuala Lumpur, MY</span>
+            </div>
+            <div class="contact-cell">
+              <span class="micro-label">SOCIALS</span>
+              <div class="contact-socials" id="contact-socials"></div>
+            </div>
+            <div class="contact-cell">
+              <span class="micro-label">AVAILABILITY</span>
+              <span class="contact-val" id="contact-availability">Available for select projects</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pixel-Dithered Transition: Cream -> Deep Green Footer -->
+    <canvas class="pixel-divider" data-top="#F5DABF" data-bottom="#0F3D3A" data-accent="#6C151E" aria-hidden="true"></canvas>
+
+    <!-- Monumental Deep Green Footer -->
+    <footer class="ft" data-tone="green" data-hud-name="END">
+      <div class="container">
+        <div class="ft-top">
+          <span id="ft-copy">© 2026 DANIAL HAFIEZ</span>
+          <div class="ft-links" id="ft-links"></div>
+          <button type="button" class="ft-top-btn magnetic" id="back-to-top" data-cursor="TOP" data-tick>BACK TO TOP ↑</button>
+        </div>
+      </div>
+      <div class="ft-wordmark-wrap" id="ft-wordmark" aria-label="DANIAL"></div>
+    </footer>
+
+    <!-- Case Study & Note Reader Drawer Modal -->
+    <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="modal-close magnetic" id="modal-close" aria-label="Close" data-cursor="CLOSE" data-tick>✕</button>
+        <div id="modal-body-mount"></div>
+      </div>
+    </div>
+
+    <!-- Subtle Floating Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/data.js?v=4"></script>
+    <script src="/app.js?v=4"></script>
+  </body>
+</html>
